@@ -13,6 +13,20 @@ let tasks = [
 app.get('/api/tasks', (req, res) => {
   res.json(tasks);
 });
+// Delete a task by id
+app.delete('/api/tasks/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const taskIndex = tasks.findIndex(task => task.id === id);
+  
+  if (taskIndex === -1) {
+    return res.status(404).json({ error: 'Task not found' });
+  }
+  
+  tasks.splice(taskIndex, 1);
+  res.status(204).send();
+});
+
+
 
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
